@@ -1,0 +1,199 @@
+/* making variables for the main colours and sizes used on the page */
+:root {  
+  --bg: #0b0f17;  
+  --panel: rgba(255,255,255,0.06);  
+  --border: rgba(255,255,255,0.12);  
+  --text: #ffffff;  
+  --muted: #cbd5e1;  
+  --primary: #2563eb;  
+  --danger: #ef4444;  
+  
+  --gap: 16px;  
+  --max: 1200px;  
+  
+  --side-col: 220px;  
+  
+  --side-btn-w: 170px;  
+  --side-btn-h: 54px;  
+  
+  --record-w: 520px;  
+  --record-h: 160px;  
+  --record-font: 36px;  
+}  
+  
+/* making sure padding and borders are included in element sizes */
+* { 
+  box-sizing: border-box; 
+}  
+  
+/* preventing the page from scrolling horizontally */
+html, body {  
+  width: 100%;  
+  max-width: 100%;  
+  overflow-x: hidden;  
+}  
+  
+/* styling the main page */
+body {  
+  margin: 0;  
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;  
+  background: radial-gradient(1200px 600px at 50% 0%, #111827 0%, var(--bg) 55%);  
+  color: var(--text);  
+  min-height: 100vh;  
+  display: flex;  
+  flex-direction: column;  
+}  
+  
+/* styling the top title bar */
+.topbar {  
+  padding: 16px;  
+  text-align: center;  
+  border-bottom: 1px solid var(--border);  
+  background: rgba(17, 24, 39, 0.6);  
+  backdrop-filter: blur(6px);  
+}  
+  
+.topbar h1 {  
+  margin: 0;  
+  font-size: 22px;  
+}  
+  
+/* styling the main container for the page content */
+.wrap {  
+  width: 100%;  
+  max-width: var(--max);  
+  margin: 0 auto;  
+  padding: 24px 16px;  
+  
+  display: flex;  
+  flex-direction: column;  
+  align-items: center;  
+  gap: var(--gap);  
+}  
+  
+/* making the row that contains the clear, record and undo buttons */
+.top-row {  
+  width: 100%;  
+  display: grid;  
+  grid-template-columns: var(--side-col) minmax(0, 1fr) var(--side-col);  
+  align-items: center;  
+  column-gap: var(--gap);  
+}  
+  
+/* centring the buttons inside each position in the row */
+.slot {  
+  display: flex;  
+  justify-content: center;  
+  align-items: center;  
+  min-width: 0;  
+}  
+  
+.center-slot { 
+  min-width: 0; 
+}  
+  
+/* styling the clear and undo buttons */
+.side-btn {  
+  width: var(--side-btn-w);  
+  height: var(--side-btn-h);  
+  border-radius: 12px;  
+  border: 1px solid var(--border);  
+  background: rgba(255,255,255,0.05);  
+  color: white;  
+  cursor: pointer;  
+}  
+  
+/* styling side buttons when they are disabled */
+.side-btn:disabled {  
+  opacity: 0.5;  
+  cursor: not-allowed;  
+}  
+  
+/* giving the danger button a red appearance */
+.side-btn.danger {  
+  border-color: rgba(239, 68, 68, 0.85);  
+  background: rgba(239, 68, 68, 0.12);  
+}  
+  
+/* styling the main record button */
+.record-btn {  
+  width: min(var(--record-w), 100%);  
+  height: var(--record-h);  
+  font-size: var(--record-font);  
+  font-weight: 800;  
+  border: none;  
+  border-radius: 18px;  
+  background: var(--primary);  
+  color: white;  
+  cursor: pointer;  
+  box-shadow: 0 16px 40px rgba(0,0,0,0.35);  
+}  
+  
+/* slightly shrinking the record button when it is clicked */
+.record-btn:active { 
+  transform: scale(0.99); 
+}  
+  
+/* styling the panel underneath the record button */
+.panel {  
+  width: min(760px, 100%);  
+  background: var(--panel);  
+  border: 1px solid var(--border);  
+  border-radius: 16px;  
+  padding: 12px;  
+  min-width: 0;  
+}  
+  
+/* styling the status message */
+.status {  
+  min-height: 20px;  
+  color: var(--muted);  
+  margin-bottom: 10px;  
+  white-space: pre-wrap;  
+  overflow-wrap: anywhere;  
+}  
+  
+/* making the recorded times table scroll when it gets too large */
+.table-wrap {  
+  max-height: 320px;  
+  overflow: auto;  
+  border: 1px solid var(--border);  
+  border-radius: 12px;  
+}  
+  
+/* styling the recorded times table */
+.log-table {  
+  width: 100%;  
+  border-collapse: collapse;  
+  font-size: 14px;  
+}  
+  
+.log-table th, .log-table td {  
+  padding: 8px 10px;  
+  border-bottom: 1px solid var(--border);  
+  text-align: left;  
+}  
+  
+/* keeping the table headings visible while scrolling */
+.log-table th {  
+  position: sticky;  
+  top: 0;  
+  background: rgba(17, 24, 39, 0.95);  
+}  
+  
+/* changing the layout for use on phones and smaller screens */
+@media (max-width: 900px) {  
+  .top-row {  
+    grid-template-columns: minmax(0, 1fr);  
+    row-gap: var(--gap);  
+  }  
+  
+  .record-btn {  
+    width: min(520px, 100%);  
+    font-size: 36px;  
+  }  
+  
+  .side-btn {  
+    width: min(520px, 100%);  
+  }  
+}

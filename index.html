@@ -1,0 +1,75 @@
+<!doctype html> 
+<html lang="en"> 
+
+<!-- setting up the page information and connecting the CSS file -->
+<head> 
+  <meta charset="UTF-8" /> 
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" /> 
+  <title>PA Time Recorder</title> 
+  <link rel="stylesheet" href="style.css" /> 
+</head> 
+ 
+<body> 
+
+  <!-- making the top title bar -->
+  <header class="topbar"> 
+    <h1>PA Time Recorder</h1> 
+  </header> 
+ 
+  <!-- making the main container for the page content -->
+  <main class="wrap"> 
+
+    <!-- making the row that contains the clear, record and undo buttons -->
+    <div class="top-row"> 
+
+      <!-- making the button that clears the online sheet -->
+      <div class="slot"> 
+        <button id="clearSheetBtn" class="side-btn danger" type="button"> 
+          Clear Sheet 
+        </button> 
+      </div> 
+ 
+      <!-- making the main button that records the current time -->
+      <div class="slot center-slot"> 
+        <button id="recordBtn" class="record-btn" type="button"> 
+          Record Time 
+        </button> 
+      </div> 
+ 
+      <!-- making the button that removes the most recently recorded time -->
+      <div class="slot"> 
+        <button id="undoBtn" class="side-btn danger" type="button" disabled> 
+          Undo Last 
+        </button> 
+      </div> 
+    </div> 
+ 
+    <!-- making the panel that displays the status and recorded times -->
+    <section class="panel" aria-label="Session log"> 
+
+      <!-- displaying messages about recording, undoing and clearing times -->
+      <div id="status" class="status" aria-live="polite">Ready.</div> 
+ 
+      <!-- making the table that displays times recorded during this session -->
+      <div class="table-wrap"> 
+        <table class="log-table" aria-label="Times recorded this session"> 
+          <thead> 
+            <tr> 
+              <th>#</th> 
+              <th>Timestamp (EU)</th> 
+            </tr> 
+          </thead> 
+          <tbody id="logBody"></tbody> 
+        </table> 
+      </div> 
+    </section> 
+  </main> 
+ 
+  <!-- making a hidden iframe that allows information to be sent to Apps Script -->
+  <iframe id="hidden_iframe" name="hidden_iframe" style="display:none;"></iframe> 
+ 
+  <!-- connecting the JavaScript file to the page -->
+  <script src="app.js"></script> 
+
+</body> 
+</html>
