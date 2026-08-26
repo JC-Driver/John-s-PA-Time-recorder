@@ -36,7 +36,7 @@ html, body {
 /* styling the main page */
 body {  
   margin: 0;  
-  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;  
+  font-family: Arial, Helvetica, sans-serif;  
   background: radial-gradient(1200px 600px at 50% 0%, #111827 0%, var(--bg) 55%);  
   color: var(--text);  
   min-height: 100vh;  
@@ -45,7 +45,7 @@ body {
 }  
   
 /* styling the top title bar */
-.topbar {  
+.TB {  
   padding: 16px;  
   text-align: center;  
   border-bottom: 1px solid var(--border);  
@@ -53,13 +53,13 @@ body {
   backdrop-filter: blur(6px);  
 }  
   
-.topbar h1 {  
+.TB h1 {  
   margin: 0;  
   font-size: 22px;  
 }  
   
 /* styling the main container for the page content */
-.wrap {  
+.W {  
   width: 100%;  
   max-width: var(--max);  
   margin: 0 auto;  
@@ -72,7 +72,7 @@ body {
 }  
   
 /* making the row that contains the clear, record and undo buttons */
-.top-row {  
+.TR {  
   width: 100%;  
   display: grid;  
   grid-template-columns: var(--side-col) minmax(0, 1fr) var(--side-col);  
@@ -81,19 +81,19 @@ body {
 }  
   
 /* centring the buttons inside each position in the row */
-.slot {  
+.B {  
   display: flex;  
   justify-content: center;  
   align-items: center;  
   min-width: 0;  
 }  
   
-.center-slot { 
+.CB { 
   min-width: 0; 
 }  
   
 /* styling the clear and undo buttons */
-.side-btn {  
+.SBT {  
   width: var(--side-btn-w);  
   height: var(--side-btn-h);  
   border-radius: 12px;  
@@ -104,19 +104,19 @@ body {
 }  
   
 /* styling side buttons when they are disabled */
-.side-btn:disabled {  
+.SBT:disabled {  
   opacity: 0.5;  
   cursor: not-allowed;  
 }  
   
 /* giving the danger button a red appearance */
-.side-btn.danger {  
+.SBT.danger {  
   border-color: rgba(239, 68, 68, 0.85);  
   background: rgba(239, 68, 68, 0.12);  
 }  
   
 /* styling the main record button */
-.record-btn {  
+.RBT {  
   width: min(var(--record-w), 100%);  
   height: var(--record-h);  
   font-size: var(--record-font);  
@@ -130,12 +130,12 @@ body {
 }  
   
 /* slightly shrinking the record button when it is clicked */
-.record-btn:active { 
+.RBT:active { 
   transform: scale(0.99); 
 }  
   
 /* styling the panel underneath the record button */
-.panel {  
+.P {  
   width: min(760px, 100%);  
   background: var(--panel);  
   border: 1px solid var(--border);  
@@ -145,7 +145,7 @@ body {
 }  
   
 /* styling the status message */
-.status {  
+.STA {  
   min-height: 20px;  
   color: var(--muted);  
   margin-bottom: 10px;  
@@ -154,7 +154,7 @@ body {
 }  
   
 /* making the recorded times table scroll when it gets too large */
-.table-wrap {  
+.TW {  
   max-height: 320px;  
   overflow: auto;  
   border: 1px solid var(--border);  
@@ -162,20 +162,20 @@ body {
 }  
   
 /* styling the recorded times table */
-.log-table {  
+.LT {  
   width: 100%;  
   border-collapse: collapse;  
   font-size: 14px;  
 }  
   
-.log-table th, .log-table td {  
+.LT th, .LT td {  
   padding: 8px 10px;  
   border-bottom: 1px solid var(--border);  
   text-align: left;  
 }  
   
 /* keeping the table headings visible while scrolling */
-.log-table th {  
+.LT th {  
   position: sticky;  
   top: 0;  
   background: rgba(17, 24, 39, 0.95);  
@@ -183,17 +183,17 @@ body {
   
 /* changing the layout for use on phones and smaller screens */
 @media (max-width: 900px) {  
-  .top-row {  
+  .TR {  
     grid-template-columns: minmax(0, 1fr);  
     row-gap: var(--gap);  
   }  
   
-  .record-btn {  
+  .RBT {  
     width: min(520px, 100%);  
     font-size: 36px;  
   }  
   
-  .side-btn {  
+  .SBT {  
     width: min(520px, 100%);  
   }  
 }
