@@ -1,6 +1,5 @@
-<!doctype html> 
-<html lang="en"> 
-
+<!DOCTYPE html> 
+<meta charset="UTF-8">
 <!-- setting up the page information and connecting the CSS file -->
 <head> 
   <meta charset="UTF-8" /> 
@@ -11,48 +10,48 @@
  
 <body> 
 
-  <!-- making the top title bar -->
-  <header class="topbar"> 
+  <!-- making the title -->
+  <header class="TB"> 
     <h1>PA Time Recorder</h1> 
   </header> 
  
   <!-- making the main container for the page content -->
-  <main class="wrap"> 
+  <main class="W"> 
 
     <!-- making the row that contains the clear, record and undo buttons -->
-    <div class="top-row"> 
+    <div class="TR"> 
 
       <!-- making the button that clears the online sheet -->
-      <div class="slot"> 
-        <button id="clearSheetBtn" class="side-btn danger" type="button"> 
+      <div class="B"> 
+        <button id="clearSheetBtn" class="SBT danger" type="button"> 
           Clear Sheet 
         </button> 
       </div> 
  
       <!-- making the main button that records the current time -->
-      <div class="slot center-slot"> 
-        <button id="recordBtn" class="record-btn" type="button"> 
+      <div class="B CB"> 
+        <button id="recordBtn" class="RBT" type="button"> 
           Record Time 
         </button> 
       </div> 
  
       <!-- making the button that removes the most recently recorded time -->
-      <div class="slot"> 
-        <button id="undoBtn" class="side-btn danger" type="button" disabled> 
+      <div class="B"> 
+        <button id="undoBtn" class="SBT danger" type="button" disabled> 
           Undo Last 
         </button> 
       </div> 
     </div> 
  
     <!-- making the panel that displays the status and recorded times -->
-    <section class="panel" aria-label="Session log"> 
+    <section class="P" aria-label="Session log"> 
 
       <!-- displaying messages about recording, undoing and clearing times -->
-      <div id="status" class="status" aria-live="polite">Ready.</div> 
+      <div id="status" class="STA" aria-live="polite">Ready.</div> 
  
       <!-- making the table that displays times recorded during this session -->
-      <div class="table-wrap"> 
-        <table class="log-table" aria-label="Times recorded this session"> 
+      <div class="TW"> 
+        <table class="LT" aria-label="Times recorded this session"> 
           <thead> 
             <tr> 
               <th>#</th> 
@@ -70,6 +69,5 @@
  
   <!-- connecting the JavaScript file to the page -->
   <script src="app.js"></script> 
-
 </body> 
 </html>
